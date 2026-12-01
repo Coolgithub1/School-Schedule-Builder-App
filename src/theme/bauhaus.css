@@ -5,7 +5,8 @@
    type scale, shape scale (4/8/12/16/28/full), state layers (8% hover, 12% press),
    40px buttons, 48px touch targets, 80px navigation bar with active indicator, FAB,
    dialogs at 28px, snackbars on inverse surface. Bauhaus: flat colour, no shadows,
-   circles / half / quarter circles, heavy grotesk display type, monospace numerals.
+   circles / half / quarter circles, IBM Plex Sans display type, DM Sans body,
+   tabular numerals.
    ===================================================================================== */
 
 :root {
@@ -46,7 +47,7 @@
   --topbar-h: 64px;
 }
 
-body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: 14px; -webkit-font-smoothing: antialiased; }
+body { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-size: 14px; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-family: var(--font-display); }
 ::selection { background: var(--yu-tangerine); color: var(--md-sys-color-on-primary); }
 button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 3px solid var(--yu-charcoal); outline-offset: 2px; }
