@@ -1,12 +1,14 @@
 import { useEffect, useLayoutEffect, useState } from "react"
 
-// iPhone 15/16 Pro proportions
-const SCREEN_W = 393
-const SCREEN_H = 852
-const BEZEL = 14
+// Samsung Galaxy S25: 1080 × 2340 px display at density 3 → a 360 × 780 dp viewport
+// (the size Android Chrome reports to web pages). Thin, even bezels around a flat frame.
+const DEVICE = "Samsung Galaxy S25"
+const SCREEN_W = 360
+const SCREEN_H = 780
+const BEZEL = 9
 const FRAME_W = SCREEN_W + BEZEL * 2
 const FRAME_H = SCREEN_H + BEZEL * 2
-const CAPTION_SPACE = 72
+const CAPTION_SPACE = 84
 
 function useFitScale() {
   const [scale, setScale] = useState(1)
@@ -24,8 +26,8 @@ function useFitScale() {
 }
 
 function useClock() {
-  const format = () =>
-    new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M$/, "")
+  // One UI shows a plain 24-hour clock in the status bar
+  const format = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })
   const [time, setTime] = useState(format)
   useEffect(() => {
     const id = window.setInterval(() => setTime(format()), 15_000)
@@ -34,25 +36,24 @@ function useClock() {
   return time
 }
 
+/** Android / One UI status icons: Wi-Fi, mobile signal, battery with percentage. */
 function StatusIcons() {
   return (
     <span className="mockup-status-icons" aria-hidden="true">
-      <svg width="18" height="12" viewBox="0 0 18 12">
-        <rect x="0" y="8" width="3" height="4" rx="1" />
-        <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
-        <rect x="10" y="3" width="3" height="9" rx="1" />
-        <rect x="15" y="0" width="3" height="12" rx="1" />
+      <svg width="15" height="12" viewBox="0 0 24 19">
+        <path d="M12 19 0 4.5A17.4 17.4 0 0 1 12 0c4.6 0 8.8 1.7 12 4.5L12 19Z" />
       </svg>
-      <svg width="16" height="12" viewBox="0 0 16 12">
-        <path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.5 1.5.5 3.4l1.2 1.3A8.8 8.8 0 0 1 8 2.2Z" />
-        <path d="M8 5.6c1.5 0 2.9.6 4 1.6l1.2-1.3A7.4 7.4 0 0 0 8 3.8c-1.9 0-3.8.7-5.2 2.1L4 7.2a5.6 5.6 0 0 1 4-1.6Z" />
-        <path d="M8 9c.6 0 1.1.2 1.6.6L8 11.4 6.4 9.6C6.9 9.2 7.4 9 8 9Z" />
+      <svg width="13" height="13" viewBox="0 0 16 16">
+        <path d="M16 0v16H0L16 0Z" />
       </svg>
-      <svg width="27" height="13" viewBox="0 0 27 13">
-        <rect x="0.5" y="0.5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity="0.4" />
-        <rect x="2" y="2" width="20" height="9" rx="2.5" />
-        <path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" opacity="0.45" />
-      </svg>
+      <span className="mockup-battery">
+        <svg width="9" height="14" viewBox="0 0 9 15">
+          <rect x="2.5" y="0" width="4" height="2" rx=".6" />
+          <rect x=".7" y="1.7" width="7.6" height="12.6" rx="1.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <rect x="2" y="5" width="5" height="8" rx=".6" />
+        </svg>
+        86%
+      </span>
     </span>
   )
 }
@@ -69,17 +70,17 @@ export function PhoneMockup() {
           className="mockup-phone"
           style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})` }}
         >
-          <span className="mockup-button mockup-action" />
-          <span className="mockup-button mockup-volume-up" />
-          <span className="mockup-button mockup-volume-down" />
+          {/* Galaxy keys sit on the right edge: volume rocker above the side (power) key */}
+          <span className="mockup-button mockup-volume" />
           <span className="mockup-button mockup-power" />
           <div className="mockup-screen" style={{ width: SCREEN_W, height: SCREEN_H }}>
             <div className="mockup-status">
               <span className="mockup-time">{time}</span>
-              <span className="mockup-island" />
+              <span className="mockup-camera" aria-hidden="true" />
               <StatusIcons />
             </div>
             <iframe className="mockup-app" src={appUrl} title="YuStudy app preview" />
+            {/* Android gesture navigation handle */}
             <div className="mockup-home">
               <span />
             </div>
@@ -87,7 +88,12 @@ export function PhoneMockup() {
         </div>
       </div>
       <p className="mockup-caption">
-        <strong>YuStudy</strong> · interactive preview — tap around, it’s the real app.
+        <span>
+          <strong>YuStudy</strong> · interactive preview — tap around, it’s the real app.
+        </span>
+        <span className="mockup-device">
+          {DEVICE} · {SCREEN_W} × {SCREEN_H} dp · 1080 × 2340 px
+        </span>
       </p>
     </div>
   )

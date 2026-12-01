@@ -6,7 +6,7 @@ import './index.css'
 import './theme/bauhaus.css'
 import './m3'
 
-// Desktop visitors see the app inside an iPhone mockup (the app itself runs in an
+// Desktop visitors see the app inside a Samsung Galaxy S25 mockup (the app itself runs in an
 // iframe at ?embed=1, so its mobile layout kicks in naturally). Visitors who are
 // already on a phone, or inside the mockup's iframe, get the app directly.
 const embedded = new URLSearchParams(window.location.search).has('embed') || window.self !== window.top
