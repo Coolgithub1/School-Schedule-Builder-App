@@ -1,9 +1,9 @@
-import { ArrowRight, Check, Plus, Sparkles, Target } from "lucide-react"
-import { todayIndex, weekDates, weekKey, weekRangeLabel, WEEKDAYS } from "../lib/dates"
-import { getLang, t } from "../lib/i18n"
+import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react"
+import { todayIndex, weekDates, weekKey, WEEKDAYS } from "../lib/dates"
+import { t } from "../lib/i18n"
 import { useStore } from "../lib/store"
 import { LanguageSwitch } from "../components/Language"
-import { Logo, ProgressRing } from "../components/ui"
+import { Logo } from "../components/ui"
 
 export function WelcomeScreen() {
   const { startAuth } = useStore()
@@ -53,47 +53,31 @@ export function WelcomeScreen() {
           </div>
         </div>
 
-        <div className="hero-visual" aria-label={t("Weekly schedule preview")}>
-          <div className="decorative-orbit orbit-one" />
-          <div className="decorative-orbit orbit-two" />
-          <div className="floating-note note-one">
-            <Check size={15} /> {t("3 study sessions planned")}
-          </div>
-          <div className="floating-note note-two">
-            <Target size={15} /> {t("Balanced week")}
-          </div>
-          <div className="preview-card">
-            <div className="preview-header">
-              <div>
-                <span className="preview-kicker">{weekRangeLabel(wk, false).toLocaleUpperCase(getLang())}</span>
-                <h3>{t("Your week")}</h3>
-              </div>
-              <button aria-label={t("Start building your week")} onClick={() => startAuth("register")}>
-                <Plus size={18} />
-              </button>
-            </div>
-            <div className="mini-week">
-              {WEEKDAYS.map((day, index) => (
-                <div className="mini-day" key={index}>
-                  <span>{day.letter}</span>
-                  <strong className={index === Math.min(today, 4) ? "active" : ""}>
-                    {dates[index].getDate()}
-                  </strong>
-                  <i className={`mini-event mini-event-${index + 1}`} />
-                  {index !== 4 && (
-                    <i className={`mini-event secondary mini-event-b-${index + 1}`} />
-                  )}
-                </div>
+        <div className="hero-visual" aria-hidden="true">
+          {/* Bauhaus composition: primitives in the YuStudy palette, echoing a week grid */}
+          <div className="bauhaus-art">
+            <span className="tile t-sun"><i /></span>
+            <span className="tile t-half"><i /></span>
+            <span className="tile t-num">
+              <b>{String(dates[Math.min(today, 4)].getDate()).padStart(2, "0")}</b>
+            </span>
+            <span className="tile t-quarter"><i /></span>
+            <span className="tile t-arrow">
+              <ArrowUpRight size={44} strokeWidth={2.6} />
+            </span>
+            <span className="tile t-dots">
+              {Array.from({ length: 25 }, (_, k) => (
+                <i key={k} className={k === 12 ? "on" : ""} />
               ))}
-            </div>
-            <div className="preview-bottom">
-              <ProgressRing value={82} />
-              <div>
-                <strong>{t("Nicely balanced")}</strong>
-                <span>{t("12.5 hrs of focus time")}</span>
-              </div>
-              <Sparkles size={19} />
-            </div>
+            </span>
+            <span className="tile t-week">
+              {WEEKDAYS.map((day, index) => (
+                <i key={index} className={index === Math.min(today, 4) ? "on" : ""}>
+                  {day.letter}
+                </i>
+              ))}
+            </span>
+            <span className="tile t-ring"><i /></span>
           </div>
         </div>
       </section>

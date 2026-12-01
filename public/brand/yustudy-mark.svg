@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104" role="img" aria-label="YuStudy">
+  <!-- Calendar (tangerine): three binder tabs, body wrapping around the clock -->
+  <g fill="#F2542D">
+    <rect x="21" y="0" width="14.4" height="18" rx="7.2"/>
+    <rect x="44.6" y="0" width="14.4" height="18" rx="7.2"/>
+    <rect x="68.2" y="0" width="14.4" height="18" rx="7.2"/>
+    <path d="M0 33C0 20 9 11.7 22 11.7H84C93 11.7 100 19 100 28V52A29.5 29.5 0 0 1 44.5 56C37 46 30 43 22 43C12 43 5 46 0 50Z"/>
+  </g>
+  <!-- Clock face and hands -->
+  <circle cx="71.1" cy="42.2" r="22.2" fill="#FFFFFF"/>
+  <path d="M71.1 30V43.6H83" fill="none" stroke="#2B2A2A" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Marigold (moderate load / milestones) -->
+  <path fill="#F5B731" d="M0 56C5 51 12 48.5 22 48.5C32 48.5 40 54 44 61C47.5 66 46.5 71 42.5 74C36 79 31 88 31 97Q31 100 28 100H7C3 100 0 97 0 93Z"/>
+  <!-- Periwinkle (recommendations) -->
+  <path fill="#6C5CE7" d="M36.5 100C36.5 88 43 79 54 77.5C62 76.5 70 77.5 78 77C88 76.5 95 70 99.5 63.5V88C100 95 95 100 88 100Z"/>
+</svg>

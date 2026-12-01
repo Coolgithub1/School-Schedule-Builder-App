@@ -32,7 +32,7 @@ import { CommandPalette } from "./CommandPalette"
 import { EventDrawer } from "./EventDrawer"
 import { SettingsModal } from "./SettingsModal"
 import { TypeIcon, TYPE_META, typeLabel } from "./TypeIcon"
-import { Logo, Switch } from "./ui"
+import { Logo, Ripple, Switch } from "./ui"
 
 const NAV: { id: AppScreen; label: string; icon: typeof CalendarDays }[] = [
   { id: "planner", label: "Schedule", icon: CalendarDays },
@@ -363,9 +363,12 @@ function MobileNav() {
   const { screen, navigate } = useStore()
   const [choosing, setChoosing] = useState(false)
   const tab = (id: AppScreen, label: string, Icon: typeof CalendarDays) => (
-    <button className={screen === id ? "active" : ""} onClick={() => navigate(id)}>
-      <Icon size={19} />
-      <span>{t(label)}</span>
+    <button className={screen === id ? "active" : ""} onClick={() => navigate(id)} aria-current={screen === id ? "page" : undefined}>
+      <span className="nav-indicator">
+        <Icon size={22} />
+        <Ripple />
+      </span>
+      <span className="nav-label">{t(label)}</span>
     </button>
   )
   return (
@@ -373,14 +376,15 @@ function MobileNav() {
       {tab("overview", "Overview", LayoutDashboard)}
       {tab("planner", "Schedule", CalendarDays)}
       {tab("goals", "Goals", Target)}
-      <button
-        className={`mobile-add-button ${choosing ? "open" : ""}`}
+      <md-fab
+        class={`mobile-add-button ${choosing ? "open" : ""}`}
         onClick={() => setChoosing((c) => !c)}
         aria-label={t("Add to your schedule")}
         aria-expanded={choosing}
+        size="medium"
       >
-        <Plus size={22} />
-      </button>
+        <Plus slot="icon" size={24} strokeWidth={2.4} />
+      </md-fab>
       {choosing && <AddChooser onClose={() => setChoosing(false)} className="from-nav" />}
     </nav>
   )

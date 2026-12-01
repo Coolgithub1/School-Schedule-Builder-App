@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client'
 import App from './App'
 import { PhoneMockup } from './PhoneMockup'
 import './index.css'
+import './theme/bauhaus.css'
+import './m3'
 
 // Desktop visitors see the app inside an iPhone mockup (the app itself runs in an
 // iframe at ?embed=1, so its mobile layout kicks in naturally). Visitors who are

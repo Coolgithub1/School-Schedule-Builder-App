@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react"
-import { ArrowLeft, ArrowRight, Eye, EyeOff, GraduationCap, LockKeyhole, Mail, UserRound } from "lucide-react"
+import { ArrowLeft, ArrowRight, Eye, EyeOff, LockKeyhole, Mail, UserRound } from "lucide-react"
 import { t } from "../lib/i18n"
 import { MIN_PASSWORD } from "../lib/password"
 import { useStore } from "../lib/store"
-import { Logo } from "../components/ui"
+import { Logo, LogoMark } from "../components/ui"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -48,7 +48,7 @@ export function AuthScreen() {
       </button>
       <section className="auth-card">
         <div className="auth-icon">
-          <GraduationCap size={26} />
+          <LogoMark size={52} />
         </div>
         <span className="auth-step">{mode === "login" ? t("WELCOME BACK") : t("START YOUR FLOW")}</span>
         <h1>{mode === "login" ? t("Welcome back") : t("Let’s plan your best week")}</h1>
@@ -122,7 +122,7 @@ export function AuthScreen() {
               {error}
             </p>
           )}
-          <button className="button button-dark button-full" type="submit" disabled={busy}>
+          <button className="button button-primary button-full" type="submit" disabled={busy}>
             {mode === "login" ? t("Sign in") : t("Create account")} <ArrowRight size={17} />
           </button>
         </form>

@@ -1,8 +1,8 @@
 import { useId, useState } from "react"
-import { Check, Languages } from "lucide-react"
+import { Check } from "lucide-react"
 import { guessLang, t, type Lang } from "../lib/i18n"
 import { initialScreen, useStore } from "../lib/store"
-import { Logo } from "./ui"
+import { Logo, LogoMark } from "./ui"
 
 /** Inline SVG flags — emoji flags don't render on Windows. */
 export function Flag({ lang, size = 28 }: { lang: Lang; size?: number }) {
@@ -61,7 +61,7 @@ export function LanguageScreen() {
       </div>
       <section className="language-card">
         <div className="language-icon">
-          <Languages size={26} />
+          <LogoMark size={56} />
         </div>
         <h1>Uygulamayı hangi dilde kullanmak istersiniz?</h1>
         <p className="language-sub">Which language would you like to use the app in?</p>

@@ -5,7 +5,7 @@ import { initials } from "../lib/seed"
 import { useStore } from "../lib/store"
 import type { FocusPref } from "../lib/types"
 import { LanguageSwitch } from "./Language"
-import { Modal, Switch } from "./ui"
+import { Modal, Slider, Switch } from "./ui"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -77,18 +77,18 @@ export function SettingsModal() {
         </label>
       </div>
 
-      <label className="field">
+      <div className="field">
         <span className="field-split">
           {t("Weekly study goal")} <b>{t("{n} hours", { n: form.studyGoal })}</b>
         </span>
-        <input
-          type="range"
+        <Slider
+          label={t("Weekly study goal")}
           min={1}
           max={30}
           value={form.studyGoal}
-          onChange={(e) => setForm({ ...form, studyGoal: Number(e.target.value) })}
+          onChange={(studyGoal) => setForm((f) => ({ ...f, studyGoal }))}
         />
-      </label>
+      </div>
 
       <div className="field">
         {t("Best time to focus")}

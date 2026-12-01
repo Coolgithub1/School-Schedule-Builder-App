@@ -382,19 +382,21 @@ export function PlannerScreen() {
           </div>
           <div className="mobile-day-picker">
             {WEEKDAYS.map((day, index) => {
-              const hasEvents = weekEvents.some((e) => e.day === index)
+              const hours = weekEvents.filter((e) => e.day === index).reduce((sum, e) => sum + e.duration, 0)
+              const load = hours >= 6 ? "high" : hours >= 3 ? "moderate" : hours > 0 ? "light" : "none"
               return (
                 <button
                   className={`${selectedDay === index ? "active" : ""} ${
                     isCurrent && index === today ? "is-today" : ""
-                  }`}
+                  } load-${load}`}
+                  title={t("{n} hrs planned", { n: hours })}
                   onClick={() => setSelectedDay(index)}
                   key={index}
                   aria-label={`${day.label} ${dates[index].getDate()}`}
                 >
                   <span>{day.letter}</span>
                   <strong>{dates[index].getDate()}</strong>
-                  <i style={{ opacity: hasEvents ? 1 : 0 }} />
+                  <i />
                 </button>
               )
             })}

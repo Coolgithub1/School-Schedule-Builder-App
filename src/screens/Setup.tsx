@@ -23,7 +23,7 @@ import { generateSchedule, uid } from "../lib/schedule"
 import { classPresets } from "../lib/seed"
 import { useStore } from "../lib/store"
 import type { FocusPref, SetupActivity, SetupClass } from "../lib/types"
-import { Logo } from "../components/ui"
+import { Logo, Slider } from "../components/ui"
 import { TypeIcon } from "../components/TypeIcon"
 import { getLang, t } from "../lib/i18n"
 import { ScreenshotImport } from "../components/ScreenshotImport"
@@ -204,13 +204,12 @@ export function SetupScreen() {
               <p className="study-hint">
                 {t("About {n} study sessions spread across your week", { n: blockCount })}
               </p>
-              <input
-                aria-label={t("Study hours per week")}
-                type="range"
-                min="3"
-                max="18"
+              <Slider
+                label={t("Study hours per week")}
+                min={3}
+                max={18}
                 value={studyHours}
-                onChange={(e) => setStudyHours(Number(e.target.value))}
+                onChange={setStudyHours}
               />
               <div className="range-labels">
                 <span>{t("Light")}</span>

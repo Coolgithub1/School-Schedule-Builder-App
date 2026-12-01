@@ -84,7 +84,14 @@ export function OverviewScreen() {
     <div className="overview-content">
       <div className="overview-heading">
         <div>
-          <span className="page-kicker">{longDateLabel(now)}</span>
+          <div className="date-block" aria-label={longDateLabel(now)}>
+            <strong className="date-num">{now.getDate()}</strong>
+            <span className="date-month">
+              {now.toLocaleDateString(getLang(), { month: "long" }).toLocaleUpperCase(getLang())}
+              <small>{now.getFullYear()}</small>
+            </span>
+            <span className="date-weekday">{now.toLocaleDateString(getLang(), { weekday: "short" })}</span>
+          </div>
           <h1>
             {greeting(now)}, {firstName(profile.name)}.
           </h1>
@@ -203,9 +210,7 @@ export function OverviewScreen() {
                 className={!weekend && index === today ? "today" : ""}
                 title={t("{day}: {done} of {planned} hrs done", { day: WEEKDAYS[index].label, done: formatHours(d.completed), planned: formatHours(d.planned) })}
               >
-                <i style={{ height: `${(d.planned / maxPlanned) * 100}%` }}>
-                  <b style={{ height: d.planned ? `${(d.completed / d.planned) * 100}%` : 0 }} />
-                </i>
+                <DotColumn planned={d.planned} completed={d.completed} max={maxPlanned} />
                 <span>{WEEKDAYS[index].letter}</span>
               </div>
             ))}
@@ -275,6 +280,19 @@ export function OverviewScreen() {
           <span>{t("Your reminder for the week")}</span>
         </section>
       </div>
+    </div>
+  )
+}
+
+/** One day as a column of circles (up to 6): filled = hours done, grey = still planned. */
+function DotColumn({ planned, completed, max }: { planned: number; completed: number; max: number }) {
+  const count = Math.max(1, Math.round((planned / max) * 6))
+  const done = planned ? Math.round((completed / planned) * count) : 0
+  return (
+    <div className="dot-col" aria-hidden="true">
+      {Array.from({ length: count }, (_, k) => (
+        <i key={k} className={!planned ? "empty" : count - 1 - k < done ? "done" : ""} />
+      ))}
     </div>
   )
 }

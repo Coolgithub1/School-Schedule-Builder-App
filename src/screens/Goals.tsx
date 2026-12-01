@@ -270,7 +270,7 @@ export function GoalsScreen() {
               aria-label={t("Due date")}
               onChange={(e) => e.target.value && setDue(e.target.value)}
             />
-            <button type="submit" className="button button-dark">
+            <button type="submit" className="button button-primary">
               <Plus size={15} /> {t("Add")}
             </button>
           </form>

@@ -412,4 +412,5 @@ export const TR: Record<string, string> = {
   "There’s already an account for {email}. Sign in instead.": "{email} için zaten bir hesap var. Bunun yerine giriş yap.",
   "Use at least {n} characters for your password.": "Şifren en az {n} karakter olmalı.",
   "Prototype tip: on a new device, any email and password signs you in with a sample week.": "Prototip ipucu: yeni bir cihazda herhangi bir e-posta ve şifre seni örnek bir haftayla giriş yaptırır.",
+  "{n} hrs planned": "{n} saat planlandı",
 }

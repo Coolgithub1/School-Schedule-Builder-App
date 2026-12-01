@@ -26,6 +26,15 @@ Accounts are protected by a password (only a salted hash is stored, on your devi
 
 Check that every UI string has a Turkish translation with `node scripts/check-i18n.mjs`.
 
+## Design
+
+Bauhaus visuals on Material 3 foundations:
+
+- **Palette:** Vibrant Tangerine `#F2542D` (main buttons, high load) · Deep Charcoal `#2B2A2A` (text, structure, classes) · Warm Marigold `#F5B731` (moderate load, milestones, activities) · Electric Periwinkle `#6C5CE7` (recommendations, study time) · Soft Alabaster `#F4F3EE` (canvas)
+- **Material 3:** colour roles generated from the palette with Google's [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities) (`node scripts/make-theme.mjs` → `src/theme/tokens.css`); [`@material/web`](https://github.com/material-components/material-web) switches, sliders, FAB, ripples and focus rings; M3 type scale, shape scale, state layers, navigation bar and dialogs
+- **Bauhaus:** flat colour, circles and quarter-circles, heavy Inter Tight display type, Roboto Mono numerals (`src/theme/bauhaus.css`)
+- **Logo:** `public/brand/yustudy-mark.svg` with the Fredoka wordmark
+
 ## Run locally
 
 ```bash
