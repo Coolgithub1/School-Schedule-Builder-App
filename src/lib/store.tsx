@@ -23,6 +23,7 @@ import type {
 } from "./types"
 
 import { setLang, t, type Lang } from "./i18n"
+import { hashPassword } from "./password"
 
 const STORAGE_KEY = "yustudy:v1"
 const LEGACY_STORAGE_KEY = "studyflow:v1" // before the rename to YuStudy
@@ -95,8 +96,9 @@ type StoreValue = {
   setPaletteOpen: Dispatch<SetStateAction<boolean>>
   settingsOpen: boolean
   setSettingsOpen: Dispatch<SetStateAction<boolean>>
-  menuOpen: boolean
-  setMenuOpen: Dispatch<SetStateAction<boolean>>
+  /** Day of the block that was just added — the planner jumps to it, then clears this */
+  focusDay: number | null
+  clearFocusDay: () => void
 
   toasts: Toast[]
   toast: (message: string, action?: ToastAction) => void
@@ -104,8 +106,8 @@ type StoreValue = {
 
   signIn: (
     mode: AuthMode,
-    input: { name?: string; email: string; google?: boolean },
-  ) => SignInResult
+    input: { name?: string; email: string; password: string },
+  ) => Promise<SignInResult>
   signOut: () => void
   completeSetup: (input: {
     events: ScheduleEvent[]
@@ -137,7 +139,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [drawer, setDrawer] = useState<DrawerState | null>(null)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [focusDay, setFocusDay] = useState<number | null>(null)
+  const clearFocusDay = useCallback(() => setFocusDay(null), [])
   const [toasts, setToasts] = useState<Toast[]>([])
   const toastId = useRef(0)
 
@@ -169,7 +172,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const navigate = useCallback((next: Screen) => {
     setScreen(next)
-    setMenuOpen(false)
     window.scrollTo({ top: 0 })
   }, [])
 
@@ -183,7 +185,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const openNewEvent = useCallback(
     (prefill: Partial<ScheduleEvent> = {}, weekStart?: string) => {
-      setMenuOpen(false)
       setDrawer({ eventId: null, prefill, weekStart: weekStart ?? weekKey(weekOffset) })
     },
     [weekOffset],
@@ -198,23 +199,30 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const closeDrawer = useCallback(() => setDrawer(null), [])
 
-  const signIn: StoreValue["signIn"] = (mode, input) => {
+  const signIn: StoreValue["signIn"] = async (mode, input) => {
     const email = input.email.trim().toLowerCase()
+    const passwordHash = await hashPassword(email, input.password)
     const current = dataRef.current
     if (mode === "login") {
       if (current.profile) {
-        if (input.google || current.profile.email.toLowerCase() === email) {
-          setData((d) => ({ ...d, signedIn: true }))
-          return { ok: true, next: current.onboarded ? "overview" : "setup" }
-        }
-        return {
-          ok: false,
-          error: t("No account found for {email}. Try {existing}, or create a new account.", { email, existing: current.profile.email }),
-        }
+        if (current.profile.email.toLowerCase() !== email)
+          return {
+            ok: false,
+            error: t("No account found for {email}. Try {existing}, or create a new account.", { email, existing: current.profile.email }),
+          }
+        // Accounts created before passwords existed adopt the first password used to sign in
+        if (current.profile.passwordHash && current.profile.passwordHash !== passwordHash)
+          return { ok: false, error: t("That password isn’t right. Try again.") }
+        setData((d) => ({
+          ...d,
+          signedIn: true,
+          profile: d.profile ? { ...d.profile, passwordHash } : d.profile,
+        }))
+        return { ok: true, next: current.onboarded ? "overview" : "setup" }
       }
       setData({
         language: current.language,
-        profile: createProfile(input.name?.trim() || nameFromEmail(email), email),
+        profile: { ...createProfile(input.name?.trim() || nameFromEmail(email), email), passwordHash },
         signedIn: true,
         onboarded: true,
         events: seedEvents(),
@@ -222,9 +230,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       })
       return { ok: true, next: "overview" }
     }
+    if (current.profile && current.profile.email.toLowerCase() === email)
+      return { ok: false, error: t("There’s already an account for {email}. Sign in instead.", { email }) }
     setData({
       language: current.language,
-      profile: createProfile(input.name?.trim() || nameFromEmail(email), email),
+      profile: { ...createProfile(input.name?.trim() || nameFromEmail(email), email), passwordHash },
       signedIn: true,
       onboarded: false,
       events: [],
@@ -257,6 +267,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }
 
   const saveEvent = (event: ScheduleEvent) => {
+    if (!dataRef.current.events.some((e) => e.id === event.id)) setFocusDay(event.day)
     setData((d) => {
       const exists = d.events.some((e) => e.id === event.id)
       return {
@@ -394,8 +405,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setPaletteOpen,
     settingsOpen,
     setSettingsOpen,
-    menuOpen,
-    setMenuOpen,
+    focusDay,
+    clearFocusDay,
     toasts,
     toast,
     dismissToast,

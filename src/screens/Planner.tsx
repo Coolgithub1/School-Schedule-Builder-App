@@ -65,13 +65,15 @@ export function PlannerScreen() {
     openEvent,
     deleteEvent,
     moveEvent,
+    focusDay,
+    clearFocusDay,
   } = useStore()
   const now = useNow()
   const today = todayIndex()
   const isCurrent = weekOffset === 0
   const [editing, setEditing] = useState(false)
   const [choosing, setChoosing] = useState(false)
-  const [selectedDay, setSelectedDay] = useState(today < 5 ? today : 0)
+  const [selectedDay, setSelectedDay] = useState(focusDay ?? (today < 5 ? today : 0))
   const [hover, setHover] = useState<{ day: number; start: number } | null>(null)
   const [drag, setDrag] = useState<{ id: string; day: number; start: number } | null>(null)
   const [pointerActive, setPointerActive] = useState(false)
@@ -89,6 +91,13 @@ export function PlannerScreen() {
   const dayAgenda = weekEvents
     .filter((e) => e.day === selectedDay)
     .sort((a, b) => a.start - b.start)
+
+  // After adding a block, show the day it landed on so students can see it in context
+  useEffect(() => {
+    if (focusDay === null) return
+    setSelectedDay(focusDay)
+    clearFocusDay()
+  }, [focusDay, clearFocusDay])
 
   useEffect(() => {
     if (!pointerActive) return

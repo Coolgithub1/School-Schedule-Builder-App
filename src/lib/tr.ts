@@ -400,4 +400,16 @@ export const TR: Record<string, string> = {
   "Lab report draft": "Lab raporu taslağı",
   "Read chapter 9": "9. bölümü oku",
   "Essay topic proposal": "Ödev konusu önerisi",
+  // Accounts & passwords
+  "Sign up": "Kaydol",
+  "Sign in": "Giriş yap",
+  "Password": "Şifre",
+  "At least {n} characters": "En az {n} karakter",
+  "Enter your password.": "Şifreni gir.",
+  "Show password": "Şifreyi göster",
+  "Hide password": "Şifreyi gizle",
+  "That password isn’t right. Try again.": "Şifre yanlış. Tekrar dene.",
+  "There’s already an account for {email}. Sign in instead.": "{email} için zaten bir hesap var. Bunun yerine giriş yap.",
+  "Use at least {n} characters for your password.": "Şifren en az {n} karakter olmalı.",
+  "Prototype tip: on a new device, any email and password signs you in with a sample week.": "Prototip ipucu: yeni bir cihazda herhangi bir e-posta ve şifre seni örnek bir haftayla giriş yaptırır.",
 }

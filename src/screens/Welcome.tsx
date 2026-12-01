@@ -6,17 +6,10 @@ import { LanguageSwitch } from "../components/Language"
 import { Logo, ProgressRing } from "../components/ui"
 
 export function WelcomeScreen() {
-  const { startAuth, data, signIn, navigate } = useStore()
+  const { startAuth } = useStore()
   const wk = weekKey(0)
   const dates = weekDates(wk)
   const today = todayIndex()
-  const returning = data.profile && !data.signedIn
-
-  const resume = () => {
-    if (!data.profile) return
-    const result = signIn("login", { email: data.profile.email })
-    if (result.ok) navigate(result.next)
-  }
 
   return (
     <main className="welcome-page">
@@ -24,15 +17,6 @@ export function WelcomeScreen() {
         <Logo onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
         <div className="welcome-nav-actions">
           <LanguageSwitch compact />
-          <button className="text-button" onClick={() => startAuth("login")}>
-            {t("Log in")}
-          </button>
-          <button
-            className="button button-dark button-small"
-            onClick={() => startAuth("register")}
-          >
-            {t("Get started")}
-          </button>
         </div>
       </nav>
 
@@ -48,22 +32,16 @@ export function WelcomeScreen() {
             {t("Turn classes, study goals, and campus life into one balanced weekly plan. Less planning. More progress.")}
           </p>
           <div className="hero-actions">
-            {returning ? (
-              <button className="button button-primary" onClick={resume}>
-                {t("Continue as {name}", { name: data.profile!.name.split(" ")[0] })} <ArrowRight size={17} />
-              </button>
-            ) : (
-              <button className="button button-primary" onClick={() => startAuth("register")}>
-                {t("Build my schedule")} <ArrowRight size={17} />
-              </button>
-            )}
-            <button
-              className="button button-ghost"
-              onClick={() => (returning ? startAuth("register") : startAuth("login"))}
-            >
-              {returning ? t("Start a new schedule") : t("I already have an account")}
+            <button className="button button-primary" onClick={() => startAuth("register")}>
+              {t("Sign up")} <ArrowRight size={17} />
             </button>
           </div>
+          <p className="hero-signin">
+            {t("Already have an account?")}{" "}
+            <button type="button" onClick={() => startAuth("login")}>
+              {t("Sign in")}
+            </button>
+          </p>
           <div className="social-proof">
             <div className="avatar-stack">
               <span>AM</span>

@@ -8,14 +8,11 @@ import {
   Clock,
   LayoutDashboard,
   Mail,
-  Menu,
   Plus,
   Search,
   Settings2,
   Sparkles,
   Target,
-  UserRound,
-  X,
 } from "lucide-react"
 import {
   daysUntil,
@@ -54,8 +51,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     closeDrawer,
     settingsOpen,
     setSettingsOpen,
-    menuOpen,
-    setMenuOpen,
   } = useStore()
 
   useEffect(() => {
@@ -69,11 +64,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       if (paletteOpen) setPaletteOpen(false)
       else if (drawer) closeDrawer()
       else if (settingsOpen) setSettingsOpen(false)
-      else if (menuOpen) setMenuOpen(false)
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [paletteOpen, drawer, settingsOpen, menuOpen, setPaletteOpen, closeDrawer, setSettingsOpen, setMenuOpen])
+  }, [paletteOpen, drawer, settingsOpen, setPaletteOpen, closeDrawer, setSettingsOpen])
 
   return (
     <main className="app-shell">
@@ -83,13 +77,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </section>
       <MobileNav />
-      {menuOpen && (
-        <div className="menu-backdrop" onMouseDown={() => setMenuOpen(false)}>
-          <div onMouseDown={(e) => e.stopPropagation()}>
-            <Sidebar drawer />
-          </div>
-        </div>
-      )}
       <EventDrawer />
       <CommandPalette />
       {settingsOpen && <SettingsModal />}
@@ -97,19 +84,14 @@ export function AppShell({ children }: { children: ReactNode }) {
   )
 }
 
-function Sidebar({ drawer = false }: { drawer?: boolean }) {
-  const { screen, navigate, profile, data, setSettingsOpen, setMenuOpen } = useStore()
+function Sidebar() {
+  const { screen, navigate, profile, data, setSettingsOpen } = useStore()
   const stats = focusStats(data.events, weekKey(0), profile.studyGoal)
 
   return (
-    <aside className={drawer ? "sidebar sidebar-drawer" : "sidebar"}>
+    <aside className="sidebar">
       <div className="sidebar-top">
         <Logo onClick={() => navigate("overview")} />
-        {drawer && (
-          <button className="icon-button" onClick={() => setMenuOpen(false)} aria-label={t("Close menu")}>
-            <X size={18} />
-          </button>
-        )}
       </div>
       <nav>
         {NAV.map(({ id, label, icon: Icon }) => (
@@ -198,7 +180,6 @@ function Topbar() {
     profile,
     updateProfile,
     toast,
-    setMenuOpen,
     setPaletteOpen,
     setSettingsOpen,
     openEvent,
@@ -231,9 +212,9 @@ function Topbar() {
 
   return (
     <header className="app-topbar">
-      <button className="mobile-menu" onClick={() => setMenuOpen(true)} aria-label={t("Open menu")}>
-        <Menu size={20} />
-      </button>
+      <span className="topbar-brand">
+        <Logo onClick={() => navigate("overview")} />
+      </span>
       <button className="topbar-search" onClick={() => setPaletteOpen(true)}>
         <Search size={17} />
         <span>{t("Search your schedule")}</span>
@@ -379,7 +360,7 @@ export function AddChooser({
 }
 
 function MobileNav() {
-  const { screen, navigate, setSettingsOpen } = useStore()
+  const { screen, navigate } = useStore()
   const [choosing, setChoosing] = useState(false)
   const tab = (id: AppScreen, label: string, Icon: typeof CalendarDays) => (
     <button className={screen === id ? "active" : ""} onClick={() => navigate(id)}>
@@ -391,6 +372,7 @@ function MobileNav() {
     <nav className="mobile-bottom-nav" aria-label={t("Primary navigation")}>
       {tab("overview", "Overview", LayoutDashboard)}
       {tab("planner", "Schedule", CalendarDays)}
+      {tab("goals", "Goals", Target)}
       <button
         className={`mobile-add-button ${choosing ? "open" : ""}`}
         onClick={() => setChoosing((c) => !c)}
@@ -398,11 +380,6 @@ function MobileNav() {
         aria-expanded={choosing}
       >
         <Plus size={22} />
-      </button>
-      {tab("goals", "Goals", Target)}
-      <button onClick={() => setSettingsOpen(true)}>
-        <UserRound size={19} />
-        <span>{t("Profile")}</span>
       </button>
       {choosing && <AddChooser onClose={() => setChoosing(false)} className="from-nav" />}
     </nav>

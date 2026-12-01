@@ -23,7 +23,7 @@ export function EventDrawer() {
 }
 
 function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
-  const { data, closeDrawer, saveEvent, deleteEvent, toggleDone, toast } = useStore()
+  const { data, closeDrawer, saveEvent, deleteEvent, toggleDone, toast, screen, navigate } = useStore()
   const existing = drawer.eventId
     ? data.events.find((e) => e.id === drawer.eventId)
     : undefined
@@ -111,6 +111,8 @@ function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
           }),
     )
     closeDrawer()
+    // New blocks: open the schedule on that day so the student sees where it landed
+    if (!existing && screen !== "planner") navigate("planner")
   }
 
   return (

@@ -742,3 +742,30 @@ html.embedded ::-webkit-scrollbar { display: none; }
 }
 
 .drawer-kicker { text-transform: uppercase; }
+
+/* ---------- Welcome: one clear action + sign-in link ---------- */
+.hero-signin { margin-top: 18px; color: #7d7b74; font-size: 14px; }
+.hero-signin button { color: var(--ink); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .hero-signin { text-align: center; } }
+.auth-form { margin-top: 26px; }
+
+/* ---------- Password field ---------- */
+.password-toggle { display: grid; width: 30px; height: 30px; margin-right: -6px; place-items: center; border-radius: 8px; color: #99968f; }
+.password-toggle:hover { background: #f4f2ed; color: var(--ink); }
+
+/* ---------- Settings: profile card holds Log out ---------- */
+.profile-card { display: flex; align-items: center; gap: 13px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #faf9f5; }
+.profile-card-avatar { display: grid; flex: 0 0 auto; width: 44px; height: 44px; place-items: center; border-radius: 13px; background: var(--ink); color: var(--lime); font: 800 15px 'Manrope', sans-serif; }
+.profile-card-id { display: grid; flex: 1; min-width: 0; gap: 2px; }
+.profile-card-id strong { overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.profile-card-id small { overflow: hidden; color: #7d7b74; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.profile-logout { flex: 0 0 auto; min-height: 38px; padding: 0 13px; gap: 7px; font-size: 13px; }
+
+/* ---------- Bottom nav: three tabs + add button (no Profile tab, no burger) ---------- */
+@media (max-width: 900px) {
+  .mobile-bottom-nav { grid-template-columns: 1fr 1fr 1fr 64px; padding: 0 8px 0 10px; }
+  .mobile-menu { display: none !important; }
+}
+/* Phones have no sidebar, so the logo sits where the menu button used to be */
+.topbar-brand { display: none; }
+@media (max-width: 900px) { .topbar-brand { display: block; } .topbar-brand .brand { font-size: 18px; } }

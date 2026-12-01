@@ -22,7 +22,7 @@ A weekly planner for students: add your classes, set a study-hours goal and your
 - Search (Ctrl/⌘ K), reminders, and profile settings
 - Works on desktop and mobile; your data is saved in your own browser (localStorage)
 
-Tip: on the log-in screen, any email signs you in with a sample week.
+Accounts are protected by a password (only a salted hash is stored, on your device). Tip: on a device with no account yet, signing in with any email and password gives you a sample week.
 
 Check that every UI string has a Turkish translation with `node scripts/check-i18n.mjs`.
 

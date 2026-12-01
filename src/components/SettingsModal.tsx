@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { LogOut, RotateCcw } from "lucide-react"
 import { t } from "../lib/i18n"
+import { initials } from "../lib/seed"
 import { useStore } from "../lib/store"
 import type { FocusPref } from "../lib/types"
 import { LanguageSwitch } from "./Language"
@@ -30,9 +31,6 @@ export function SettingsModal() {
       onClose={close}
       footer={
         <>
-          <button className="button button-ghost" onClick={signOut}>
-            <LogOut size={15} /> {t("Log out")}
-          </button>
           <span className="footer-spacer" />
           <button className="button button-ghost" onClick={close}>
             {t("Cancel")}
@@ -43,6 +41,17 @@ export function SettingsModal() {
         </>
       }
     >
+      <section className="profile-card" aria-label={t("Your profile")}>
+        <span className="profile-card-avatar">{initials(profile.name)}</span>
+        <div className="profile-card-id">
+          <strong>{profile.name}</strong>
+          <small>{profile.email}</small>
+        </div>
+        <button className="button button-ghost button-small profile-logout" onClick={signOut}>
+          <LogOut size={15} /> {t("Log out")}
+        </button>
+      </section>
+
       <div className="field">
         {t("App language")}
         <LanguageSwitch />

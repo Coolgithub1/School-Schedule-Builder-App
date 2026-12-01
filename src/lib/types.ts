@@ -40,6 +40,8 @@ export type Profile = {
   focusPref: FocusPref
   reminders: boolean
   emailDigest: boolean
+  /** Salted SHA-256 of the password (see lib/password.ts); missing on accounts made before passwords */
+  passwordHash?: string
 }
 
 export type AppData = {
