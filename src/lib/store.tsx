@@ -201,8 +201,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const signIn: StoreValue["signIn"] = async (mode, input) => {
     const email = input.email.trim().toLowerCase()
-    const passwordHash = await hashPassword(email, input.password)
     const current = dataRef.current
+    const salt = (mode === "login" && current.profile?.passwordSalt) || email
+    const passwordHash = await hashPassword(salt, input.password)
     if (mode === "login") {
       if (current.profile) {
         if (current.profile.email.toLowerCase() !== email)
@@ -216,13 +217,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setData((d) => ({
           ...d,
           signedIn: true,
-          profile: d.profile ? { ...d.profile, passwordHash } : d.profile,
+          profile: d.profile ? { ...d.profile, passwordHash, passwordSalt: salt } : d.profile,
         }))
         return { ok: true, next: current.onboarded ? "overview" : "setup" }
       }
       setData({
         language: current.language,
-        profile: { ...createProfile(input.name?.trim() || nameFromEmail(email), email), passwordHash },
+        profile: { ...createProfile(input.name?.trim() || nameFromEmail(email), email), passwordHash, passwordSalt: salt },
         signedIn: true,
         onboarded: true,
         events: seedEvents(),
@@ -234,7 +235,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       return { ok: false, error: t("There’s already an account for {email}. Sign in instead.", { email }) }
     setData({
       language: current.language,
-      profile: { ...createProfile(input.name?.trim() || nameFromEmail(email), email), passwordHash },
+      profile: { ...createProfile(input.name?.trim() || nameFromEmail(email), email), passwordHash, passwordSalt: salt },
       signedIn: true,
       onboarded: false,
       events: [],

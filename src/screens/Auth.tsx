@@ -41,7 +41,7 @@ export function AuthScreen() {
   return (
     <main className="auth-page">
       <div className="auth-brand">
-        <Logo onClick={() => navigate("welcome")} />
+        <Logo />
       </div>
       <button className="back-link" onClick={() => navigate("welcome")}>
         <ArrowLeft size={17} /> {t("Back")}

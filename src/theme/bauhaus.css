@@ -541,3 +541,41 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 :root[data-theme="dark"] { --md-sys-color-surface-container-lowest: var(--md-sys-color-surface-container); }
 /* Periwinkle as text needs a lighter tone to stay readable on the dark canvas */
 :root[data-theme="dark"] .timeline-item.open-time strong, :root[data-theme="dark"] .block-item em, :root[data-theme="dark"] .palette-item em { color: var(--md-sys-color-on-tertiary-container); }
+
+/* ===================== UX review: fewer buttons, bigger targets ===================== */
+/* One add action per screen: the + FAB on phones, a single Add button on desktop */
+.planner-actions.desktop-add { position: relative; }
+.add-chooser.from-header { position: absolute; z-index: 45; top: calc(100% + 8px); right: 0; bottom: auto; left: auto; width: 340px; margin: 0; }
+@media (max-width: 620px) { .planner-actions.desktop-add { display: none; } }
+.add-choice.type-deadline .add-choice-icon { background: var(--md-sys-color-secondary-container); color: var(--yu-charcoal); }
+.add-choice.type-deadline b { color: var(--yu-charcoal); }
+
+/* Whole rows are the tap target; the chevron / plus is only a visual cue */
+.timeline-item.is-tappable { margin: 0 -10px; padding: 0 10px; border-radius: 16px; cursor: pointer; transition: background-color .15s; }
+.timeline-item.is-tappable:hover { background: rgba(var(--yu-ink-rgb), .05); }
+.timeline-item.is-tappable:active { background: rgba(var(--yu-ink-rgb), .1); }
+.timeline-item.is-tappable:focus-visible { outline: 3px solid var(--yu-charcoal); outline-offset: -3px; }
+.row-affordance { color: var(--md-sys-color-on-surface-variant); }
+.timeline-item.open-time .row-affordance { box-sizing: content-box; padding: 9px; border-radius: 50%; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+
+/* 48 dp minimum touch targets, keeping the visual size */
+.check-box, .task-check { position: relative; }
+.check-box::after, .task-check::after { content: ""; position: absolute; inset: -13px; }
+.stepper { padding: 2px; }
+.stepper button { width: 48px; height: 48px; }
+
+/* Event form: the type picked in the + menu shows as a chip; "Change type" reveals the picker */
+.type-chosen { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.type-chosen-chip { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 9999px; font: 700 14px var(--font-body); }
+.type-chosen-chip .type-icon { color: inherit; }
+.type-chosen-chip.type-class { background: var(--yu-charcoal); color: var(--yu-alabaster); }
+.type-chosen-chip.type-study { background: var(--yu-periwinkle); color: #fff; }
+.type-chosen-chip.type-activity { background: var(--yu-marigold); color: var(--yu-on-bright); }
+
+/* Settings: autosave note and the link row to the goal on Goals */
+.settings-autosave { margin: -8px 0 0; color: var(--md-sys-color-on-surface-variant); font-size: 13px; }
+.settings-link { width: 100%; cursor: pointer; text-align: left; color: var(--md-sys-color-on-surface); }
+.settings-link:hover { background: var(--md-sys-color-surface-bright); }
+
+/* Notifications: paused state points to Settings */
+.popover-empty { flex-direction: column; }

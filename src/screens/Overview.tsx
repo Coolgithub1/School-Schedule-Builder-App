@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { CalendarDays, Check, ChevronRight, Plus, RefreshCw, Sparkles } from "lucide-react"
+import { CalendarDays, Check, ChevronRight, Plus, Sparkles } from "lucide-react"
 import {
   addDays,
   DAY_START,
@@ -43,6 +43,12 @@ export function OverviewScreen() {
   const weekend = today > 4
   const focusDay = weekend ? 0 : today
   const focusWeek = weekKey(weekend ? 1 : 0)
+  // Tapping a free-time row plans a study session in that window
+  const planGap = (start: number, duration: number) =>
+    openNewEvent(
+      { type: "study", title: t("Study session"), day: focusDay, start, duration: Math.min(1.5, duration), recurring: false },
+      focusWeek,
+    )
   const focusDate = weekend ? addDays(now, 7 - today) : now
   const nowH = now.getHours() + now.getMinutes() / 60
 
@@ -78,7 +84,8 @@ export function OverviewScreen() {
     .sort((a, b) => a.due.localeCompare(b.due))
     .slice(0, 4)
 
-  const [quote, setQuote] = useState(() => Number(weekKey(0).slice(-2)) % QUOTES.length)
+  // A new reminder each day, no button needed
+  const quote = Math.floor(Date.now() / 86_400_000) % QUOTES.length
 
   return (
     <div className="overview-content">
@@ -124,7 +131,15 @@ export function OverviewScreen() {
               const { time, suffix } = timeParts(row.start)
               if (row.kind === "gap")
                 return (
-                  <div className="timeline-item open-time" key="gap">
+                  <div
+                    className="timeline-item open-time is-tappable"
+                    key="gap"
+                    role="button"
+                    tabIndex={0}
+                    aria-label={t("Plan a study session in this window")}
+                    onClick={() => planGap(row.start, row.duration)}
+                    onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && planGap(row.start, row.duration)}
+                  >
                     <span>
                       {time}
                       <br />
@@ -135,24 +150,7 @@ export function OverviewScreen() {
                       <strong>{t("Free time to study")}</strong>
                       <small>{t("{d} available", { d: formatDuration(row.duration) })}</small>
                     </div>
-                    <button
-                      onClick={() =>
-                        openNewEvent(
-                          {
-                            type: "study",
-                            title: t("Study session"),
-                            day: focusDay,
-                            start: row.start,
-                            duration: Math.min(1.5, row.duration),
-                            recurring: false,
-                          },
-                          focusWeek,
-                        )
-                      }
-                      aria-label={t("Plan a study session in this window")}
-                    >
-                      <Plus size={16} />
-                    </button>
+                    <Plus size={18} className="row-affordance" />
                   </div>
                 )
               const { event } = row
@@ -160,8 +158,13 @@ export function OverviewScreen() {
               const live = !weekend && event.start <= nowH && nowH < event.start + event.duration
               return (
                 <div
-                  className={`timeline-item ${past ? "past" : ""} ${live ? "live" : ""}`}
+                  className={`timeline-item is-tappable ${past ? "past" : ""} ${live ? "live" : ""}`}
                   key={event.id}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={t("Open {title}", { title: event.title })}
+                  onClick={() => openEvent(event.id, focusWeek)}
+                  onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && openEvent(event.id, focusWeek)}
                 >
                   <span>
                     {time}
@@ -179,12 +182,7 @@ export function OverviewScreen() {
                       {formatDuration(event.duration)}
                     </small>
                   </div>
-                  <button
-                    onClick={() => openEvent(event.id, focusWeek)}
-                    aria-label={t("Open {title}", { title: event.title })}
-                  >
-                    <ChevronRight size={17} />
-                  </button>
+                  <ChevronRight size={18} className="row-affordance" />
                 </div>
               )
             })}
@@ -194,7 +192,7 @@ export function OverviewScreen() {
         <section className="overview-card focus-summary">
           <header>
             <span>{t("WEEKLY STUDY")}</span>
-            <button onClick={() => navigate("goals")}>{t("View goals")}</button>
+            <button onClick={() => navigate("goals")}>{t("Open Goals")}</button>
           </header>
           <div className="focus-chart">
             <ProgressRing value={stats.pct} large />
@@ -231,14 +229,19 @@ export function OverviewScreen() {
               <span>{t("UPCOMING")}</span>
               <h2>{t("Deadlines & events")}</h2>
             </div>
-            <button onClick={() => navigate("goals")}>{t("See all")}</button>
+            <button onClick={() => navigate("goals")}>{t("Open Goals")}</button>
           </header>
           <div className="upcoming-list">
             {upcoming.length === 0 && (
               <div className="upcoming-empty">
                 <p>{t("No deadlines coming up.")}</p>
-                <button onClick={() => navigate("goals")}>
-                  <Plus size={14} /> {t("Add a deadline")}
+                <button
+                  onClick={() => {
+                    navigate("goals")
+                    window.setTimeout(() => document.getElementById("deadline-title")?.focus(), 150)
+                  }}
+                >
+                  <Plus size={14} /> {t("Add deadline")}
                 </button>
               </div>
             )}
@@ -268,13 +271,6 @@ export function OverviewScreen() {
         </section>
 
         <section className="quote-card">
-          <button
-            onClick={() => setQuote((q) => (q + 1) % QUOTES.length)}
-            aria-label={t("Show another reminder")}
-            title={t("Another one")}
-          >
-            <RefreshCw size={15} />
-          </button>
           <Sparkles size={20} />
           <p>“{t(QUOTES[quote])}”</p>
           <span>{t("Your reminder for the week")}</span>

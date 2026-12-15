@@ -10,10 +10,8 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  Pencil,
   Plus,
   Sparkles,
-  Trash2,
 } from "lucide-react"
 import {
   DAY_END,
@@ -63,7 +61,6 @@ export function PlannerScreen() {
     viewWeek,
     openNewEvent,
     openEvent,
-    deleteEvent,
     moveEvent,
     focusDay,
     clearFocusDay,
@@ -71,8 +68,8 @@ export function PlannerScreen() {
   const now = useNow()
   const today = todayIndex()
   const isCurrent = weekOffset === 0
-  const [editing, setEditing] = useState(false)
   const [choosing, setChoosing] = useState(false)
+  const [headerChoosing, setHeaderChoosing] = useState(false)
   const [selectedDay, setSelectedDay] = useState(focusDay ?? (today < 5 ? today : 0))
   const [hover, setHover] = useState<{ day: number; start: number } | null>(null)
   const [drag, setDrag] = useState<{ id: string; day: number; start: number } | null>(null)
@@ -204,7 +201,7 @@ export function PlannerScreen() {
       </button>
       {!isCurrent && (
         <button className="today-button" onClick={() => setWeekOffset(0)}>
-          Today
+          {t("Today")}
         </button>
       )}
     </div>
@@ -223,30 +220,16 @@ export function PlannerScreen() {
             {t("{n} study hours planned", { n: formatHours(stats.planned) })}
           </p>
         </div>
-        <div className="planner-actions">
-          <button
-            className={`button edit-week ${editing ? "button-dark" : "button-ghost"}`}
-            onClick={() => setEditing(!editing)}
-            aria-pressed={editing}
-            aria-label={editing ? t("Done editing") : t("Edit week")}
-          >
-            {editing ? <Check size={16} /> : <Pencil size={16} />}
-            <span className="edit-label">{editing ? t("Done editing") : t("Edit week")}</span>
+        {/* Desktop only: phones add through the floating + button (one add action per screen) */}
+        <div className="planner-actions desktop-add">
+          <button className="button button-primary" onClick={() => setHeaderChoosing(true)} aria-expanded={headerChoosing}>
+            <Plus size={17} /> {t("Add")}
           </button>
-          <button className="button add-type add-class-btn" onClick={() => openNewEvent({ type: "class", recurring: true }, viewWeek)}>
-            <TypeIcon type="class" size={17} /> {t("Add class")}
-          </button>
-          <button className="button add-type add-study-btn" onClick={() => openNewEvent({ type: "study" }, viewWeek)}>
-            <TypeIcon type="study" size={17} /> {t("Add study time")}
-          </button>
+          {headerChoosing && (
+            <AddChooser className="from-header" weekStart={viewWeek} onClose={() => setHeaderChoosing(false)} />
+          )}
         </div>
       </div>
-
-      {editing && (
-        <p className="edit-hint">
-          {t("Editing — tap the trash icon to remove something. You can drag items to a new time anytime.")}
-        </p>
-      )}
 
       <div className="calendar-card">
         <div className="calendar-toolbar">
@@ -328,7 +311,7 @@ export function PlannerScreen() {
                     <div
                       role="button"
                       tabIndex={0}
-                      className={`calendar-event event-${event.type} ${editing ? "is-editing" : ""} ${
+                      className={`calendar-event event-${event.type} ${
                         done ? "is-done" : ""
                       } ${drag?.id === event.id ? "is-dragging" : ""} ${
                         event.duration <= 0.5 ? "is-short" : ""
@@ -354,19 +337,6 @@ export function PlannerScreen() {
                         {formatTime(event.start)}
                         {event.detail ? ` · ${event.detail}` : ""}
                       </span>
-                      {editing && (
-                        <button
-                          className="event-delete"
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            deleteEvent(event.id)
-                          }}
-                          aria-label={t("Delete {title}", { title: event.title })}
-                        >
-                          <Trash2 size={12} />
-                        </button>
-                      )}
                     </div>
                   )
                 })}
@@ -447,20 +417,7 @@ export function PlannerScreen() {
                       {formatDuration(event.duration)}
                     </span>
                   </div>
-                  {editing ? (
-                    <button
-                      className="mobile-delete"
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        deleteEvent(event.id)
-                      }}
-                      aria-label={t("Delete {title}", { title: event.title })}
-                    >
-                      <Trash2 size={15} />
-                    </button>
-                  ) : (
-                    <ChevronRight size={16} />
-                  )}
+                  <ChevronRight size={16} />
                 </article>
               )
             })}

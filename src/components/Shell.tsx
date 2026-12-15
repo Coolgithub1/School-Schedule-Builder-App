@@ -32,7 +32,7 @@ import { CommandPalette } from "./CommandPalette"
 import { EventDrawer } from "./EventDrawer"
 import { SettingsModal } from "./SettingsModal"
 import { TypeIcon, TYPE_META, typeLabel } from "./TypeIcon"
-import { Logo, Ripple, Switch, ThemeToggle } from "./ui"
+import { Logo, Ripple } from "./ui"
 
 const NAV: { id: AppScreen; label: string; icon: typeof CalendarDays }[] = [
   { id: "planner", label: "Schedule", icon: CalendarDays },
@@ -91,7 +91,7 @@ function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
-        <Logo onClick={() => navigate("overview")} />
+        <Logo />
       </div>
       <nav>
         {NAV.map(({ id, label, icon: Icon }) => (
@@ -200,20 +200,11 @@ function Topbar() {
     return () => document.removeEventListener("mousedown", onDown)
   }, [bellOpen])
 
-  const toggleDigest = () => {
-    const next = !profile.emailDigest
-    updateProfile({ emailDigest: next })
-    toast(
-      next
-        ? t("Weekly digest turned on — summaries go to {email}", { email: profile.email })
-        : t("Weekly email digest turned off"),
-    )
-  }
 
   return (
     <header className="app-topbar">
       <span className="topbar-brand">
-        <Logo onClick={() => navigate("overview")} />
+        <Logo />
       </span>
       <button className="topbar-search" onClick={() => setPaletteOpen(true)}>
         <Search size={17} />
@@ -221,7 +212,6 @@ function Topbar() {
         <kbd>{isMac ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
       <div className="topbar-actions">
-        <ThemeToggle />
         <button
           className="icon-button mobile-search"
           onClick={() => setPaletteOpen(true)}
@@ -245,22 +235,20 @@ function Topbar() {
             <div className="popover" role="dialog" aria-label={t("Notifications")}>
               <header>
                 <strong>{t("Notifications")}</strong>
-                <label>
-                  {t("Reminders")}
-                  <Switch
-                    checked={profile.reminders}
-                    label={t("Reminders")}
-                    onChange={(reminders) => {
-                      updateProfile({ reminders })
-                      toast(reminders ? t("Reminders turned on") : t("Reminders paused"))
-                    }}
-                  />
-                </label>
               </header>
               {!profile.reminders ? (
-                <p className="popover-empty">
-                  {t("Reminders are paused. Turn them on to see what’s coming up.")}
-                </p>
+                <div className="popover-empty">
+                  <span>{t("Reminders are paused.")}</span>
+                  <button
+                    className="text-button"
+                    onClick={() => {
+                      setBellOpen(false)
+                      setSettingsOpen(true)
+                    }}
+                  >
+                    {t("Turn on in Settings")}
+                  </button>
+                </div>
               ) : notices.length === 0 ? (
                 <p className="popover-empty">
                   <Check size={16} /> {t("You’re all caught up.")}
@@ -292,15 +280,6 @@ function Topbar() {
           )}
         </div>
         <button
-          className={`sync-button ${profile.emailDigest ? "synced" : ""}`}
-          onClick={toggleDigest}
-          aria-pressed={profile.emailDigest}
-          title={t("Weekly schedule summary by email")}
-        >
-          <Mail size={17} /> {profile.emailDigest ? t("Digest on") : t("Email digest")}
-          {profile.emailDigest && <Check size={14} />}
-        </button>
-        <button
           className="top-avatar"
           onClick={() => setSettingsOpen(true)}
           aria-label={t("Profile & settings")}
@@ -324,7 +303,16 @@ export function AddChooser({
   prefill?: { day?: number }
   weekStart?: string
 }) {
-  const { openNewEvent } = useStore()
+  const { openNewEvent, navigate } = useStore()
+  const addDeadline = () => {
+    onClose()
+    navigate("goals")
+    window.setTimeout(() => {
+      const input = document.getElementById("deadline-title")
+      input?.scrollIntoView({ block: "center", behavior: "smooth" })
+      input?.focus({ preventScroll: true })
+    }, 150)
+  }
   return (
     <>
       <div className="add-chooser-scrim" onMouseDown={onClose} />
@@ -355,6 +343,15 @@ export function AddChooser({
             </span>
           </button>
         ))}
+        <button role="menuitem" className="add-choice type-deadline" onClick={addDeadline}>
+          <span className="add-choice-icon">
+            <ClipboardList size={18} />
+          </span>
+          <span>
+            <b>{t("Add deadline")}</b>
+            <small>{t("An assignment or exam due date")}</small>
+          </span>
+        </button>
       </div>
     </>
   )

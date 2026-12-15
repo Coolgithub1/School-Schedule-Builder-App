@@ -24,6 +24,7 @@ export function EventDrawer() {
 
 function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
   const { data, closeDrawer, saveEvent, deleteEvent, toggleDone, toast, screen, navigate } = useStore()
+  const [changingType, setChangingType] = useState(false)
   const existing = drawer.eventId
     ? data.events.find((e) => e.id === drawer.eventId)
     : undefined
@@ -138,6 +139,16 @@ function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
 
         <form className="drawer-shell" onSubmit={submit} noValidate>
           <div className="drawer-form">
+            {!changingType ? (
+              <div className="type-chosen">
+                <span className={`type-chosen-chip type-${form.type}`}>
+                  <TypeIcon type={form.type} size={16} /> {typeLabel(form.type)}
+                </span>
+                <button type="button" className="text-button" onClick={() => setChangingType(true)}>
+                  {t("Change type")}
+                </button>
+              </div>
+            ) : (
             <div className="field-group">
               {t("What is it?")}
               <div className="segmented type-segmented" role="radiogroup" aria-label={t("Type")}>
@@ -147,7 +158,10 @@ function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
                     role="radio"
                     aria-checked={form.type === item}
                     className={`type-${item} ${form.type === item ? "active" : ""}`}
-                    onClick={() => changeType(item)}
+                    onClick={() => {
+                      changeType(item)
+                      setChangingType(false)
+                    }}
                     key={item}
                   >
                     <TypeIcon type={item} size={16} /> {typeLabel(item)}
@@ -155,6 +169,7 @@ function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
                 ))}
               </div>
             </div>
+            )}
 
             <label>
               {t("Title")}
@@ -289,9 +304,6 @@ function EventDrawerForm({ drawer }: { drawer: DrawerState }) {
               </button>
             )}
             <span className="footer-spacer" />
-            <button type="button" className="button button-ghost" onClick={closeDrawer}>
-              {t("Cancel")}
-            </button>
             <button type="submit" className={`button button-primary submit-${form.type}`}>
               {existing ? (
                 t("Save changes")

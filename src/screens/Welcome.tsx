@@ -3,7 +3,7 @@ import { todayIndex, weekDates, weekKey, WEEKDAYS } from "../lib/dates"
 import { t } from "../lib/i18n"
 import { useStore } from "../lib/store"
 import { LanguageSwitch } from "../components/Language"
-import { Logo, ThemeToggle } from "../components/ui"
+import { Logo } from "../components/ui"
 
 export function WelcomeScreen() {
   const { startAuth } = useStore()
@@ -16,7 +16,6 @@ export function WelcomeScreen() {
       <nav className="welcome-nav">
         <Logo onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} />
         <div className="welcome-nav-actions">
-          <ThemeToggle />
           <LanguageSwitch compact />
         </div>
       </nav>

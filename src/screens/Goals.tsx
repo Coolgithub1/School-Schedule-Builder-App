@@ -103,9 +103,6 @@ export function GoalsScreen() {
           <h1>{t("Progress you can feel.")}</h1>
           <p>{t("Track study hours for this week and keep deadlines from sneaking up on you.")}</p>
         </div>
-        <button className="button add-type add-study-btn" onClick={() => openNewEvent({ type: "study" }, wk)}>
-          <TypeIcon type="study" size={16} /> {t("Add study time")}
-        </button>
       </div>
 
       <div className="goals-grid">
@@ -253,6 +250,7 @@ export function GoalsScreen() {
           </header>
           <form className="deadline-form" onSubmit={submitTask}>
             <input
+              id="deadline-title"
               ref={titleRef}
               value={title}
               placeholder={t("Add a deadline, e.g. Midterm essay")}

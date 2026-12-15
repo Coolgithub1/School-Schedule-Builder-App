@@ -418,4 +418,14 @@ export const TR: Record<string, string> = {
   "Switch to light mode": "Aydınlık moda geç",
   "Dark mode": "Karanlık mod",
   "Easier on the eyes at night": "Gece gözlerini daha az yorar",
+  // UX review
+  "Add deadline": "Teslim ekle",
+  "An assignment or exam due date": "Ödev ya da sınav teslim tarihi",
+  "Open Goals": "Hedeflere git",
+  "Reminders are paused.": "Hatırlatıcılar duraklatıldı.",
+  "Turn on in Settings": "Ayarlar’dan aç",
+  "Change type": "Türü değiştir",
+  "Sign out": "Çıkış yap",
+  "Changes save automatically.": "Değişiklikler otomatik kaydedilir.",
+  "Change on Goals": "Hedefler’de değiştir",
 }
