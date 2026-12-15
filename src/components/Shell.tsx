@@ -32,7 +32,7 @@ import { CommandPalette } from "./CommandPalette"
 import { EventDrawer } from "./EventDrawer"
 import { SettingsModal } from "./SettingsModal"
 import { TypeIcon, TYPE_META, typeLabel } from "./TypeIcon"
-import { Logo, Ripple, Switch } from "./ui"
+import { Logo, Ripple, Switch, ThemeToggle } from "./ui"
 
 const NAV: { id: AppScreen; label: string; icon: typeof CalendarDays }[] = [
   { id: "planner", label: "Schedule", icon: CalendarDays },
@@ -221,6 +221,7 @@ function Topbar() {
         <kbd>{isMac ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
       <div className="topbar-actions">
+        <ThemeToggle />
         <button
           className="icon-button mobile-search"
           onClick={() => setPaletteOpen(true)}

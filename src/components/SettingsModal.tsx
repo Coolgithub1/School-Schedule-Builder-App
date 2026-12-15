@@ -6,6 +6,7 @@ import { useStore } from "../lib/store"
 import type { FocusPref } from "../lib/types"
 import { LanguageSwitch } from "./Language"
 import { Modal, Slider, Switch } from "./ui"
+import { setTheme, useTheme } from "../lib/theme"
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -15,6 +16,7 @@ export function SettingsModal() {
   const [error, setError] = useState("")
   const [confirmReset, setConfirmReset] = useState(false)
   const close = () => setSettingsOpen(false)
+  const theme = useTheme()
 
   const save = () => {
     if (!form.name.trim()) return setError(t("Your name can’t be empty."))
@@ -51,6 +53,18 @@ export function SettingsModal() {
           <LogOut size={15} /> {t("Log out")}
         </button>
       </section>
+
+      <div className="toggle-row">
+        <div>
+          <strong>{t("Dark mode")}</strong>
+          <small>{t("Easier on the eyes at night")}</small>
+        </div>
+        <Switch
+          checked={theme === "dark"}
+          label={t("Dark mode")}
+          onChange={(dark) => setTheme(dark ? "dark" : "light")}
+        />
+      </div>
 
       <div className="field">
         {t("App language")}

@@ -72,9 +72,9 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .button-danger, .button-danger:hover { background: transparent; color: var(--md-sys-color-error); border-color: var(--md-sys-color-outline); }
 .button-small { min-height: 36px; padding: 0 16px; border-radius: 9999px; }
 .text-button { padding: 10px 12px; border-radius: 9999px; color: var(--yu-charcoal); font-weight: 600; }
-.text-button:hover { background: rgba(43, 42, 42, .08); }
+.text-button:hover { background: rgba(var(--yu-ink-rgb), .08); }
 .icon-button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: var(--md-sys-color-on-surface-variant); transition: background-color .15s; }
-.icon-button:hover { border: 0; background: rgba(43, 42, 42, .08); color: var(--yu-charcoal); }
+.icon-button:hover { border: 0; background: rgba(var(--yu-ink-rgb), .08); color: var(--yu-charcoal); }
 .has-dot::after { right: 8px; top: 8px; width: 8px; height: 8px; border: 0; background: var(--yu-tangerine); }
 
 /* Type-coded buttons: class = charcoal, study = periwinkle, activity = marigold */
@@ -97,7 +97,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .app-topbar { height: var(--topbar-h); border-bottom: 0; background: var(--md-sys-color-surface); backdrop-filter: none; }
 .top-avatar, .profile-row > span { border-radius: 50%; background: var(--yu-charcoal); color: var(--yu-alabaster); font: 700 13px var(--font-display); }
 .top-avatar { width: 40px; height: 40px; }
-.top-avatar:hover { box-shadow: 0 0 0 4px rgba(43, 42, 42, .12); }
+.top-avatar:hover { box-shadow: 0 0 0 4px rgba(var(--yu-ink-rgb), .12); }
 .topbar-search { border-radius: 9999px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface-variant); font-size: 14px; height: 48px; padding: 0 20px; width: 320px; }
 .topbar-search:hover { border-color: transparent; background: var(--md-sys-color-surface-container-highest); }
 .sync-button { height: 40px; border-radius: 9999px; font-size: 13px; }
@@ -106,13 +106,13 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 /* ---------- Desktop navigation drawer ---------- */
 .sidebar { background: var(--md-sys-color-surface-container-low); border-right: 0; }
 .sidebar nav button { height: 56px; padding: 0 20px; border-radius: 9999px; color: var(--md-sys-color-on-surface-variant); font-size: 14px; font-weight: 600; }
-.sidebar nav button:hover { background: rgba(43, 42, 42, .08); }
+.sidebar nav button:hover { background: rgba(var(--yu-ink-rgb), .08); }
 .sidebar nav button.active { background: var(--yu-charcoal); color: var(--yu-alabaster); box-shadow: none; }
 .focus-card { border-radius: 28px; background: var(--yu-marigold); color: var(--yu-charcoal); }
 .focus-card:hover { background: var(--yu-m80); }
 .focus-card > span { border-radius: 50%; background: var(--yu-charcoal); color: var(--yu-marigold); }
-.focus-card p { color: rgba(43, 42, 42, .8); }
-.focus-card > div { background: rgba(43, 42, 42, .18); }
+.focus-card p { color: rgba(var(--yu-ink-rgb), .8); }
+.focus-card > div { background: rgba(var(--yu-ink-rgb), .18); }
 .focus-card i { background: var(--yu-charcoal); }
 .profile-row { border-top-color: var(--md-sys-color-outline-variant); }
 
@@ -150,7 +150,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 }
 .event-drawer { background: var(--md-sys-color-surface-container-low); border-top-width: 8px; }
 .popover { border-radius: 16px; background: var(--md-sys-color-surface-container); }
-.popover li button:hover { background: rgba(43, 42, 42, .08); }
+.popover li button:hover { background: rgba(var(--yu-ink-rgb), .08); }
 .popover li button > span:first-child { border-radius: 50%; }
 .palette { border-radius: 28px; background: var(--md-sys-color-surface-container-high); }
 .palette-item { border-radius: 9999px; }
@@ -164,7 +164,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .add-chooser { border-radius: 28px; background: var(--md-sys-color-surface-container-high); }
 .add-chooser > strong { font: 800 18px var(--font-display); }
 .add-choice { border: 0; border-radius: 9999px; background: var(--md-sys-color-surface-container-lowest); padding: 8px 18px 8px 8px; }
-.add-choice:hover { background: #fff; }
+.add-choice:hover { background: var(--md-sys-color-surface-bright); }
 .add-choice-icon { border-radius: 50%; width: 44px; height: 44px; }
 .add-choice.type-class .add-choice-icon { background: var(--yu-charcoal); }
 .add-choice.type-study .add-choice-icon { background: var(--yu-periwinkle); }
@@ -234,7 +234,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .block-item em { color: var(--yu-periwinkle); }
 .stepper { border: 1px solid var(--md-sys-color-outline); border-radius: 9999px; background: transparent; }
 .stepper button { border-radius: 50%; }
-.stepper button:hover { background: rgba(43, 42, 42, .08); box-shadow: none; }
+.stepper button:hover { background: rgba(var(--yu-ink-rgb), .08); box-shadow: none; }
 .stepper strong { font-family: var(--font-mono); }
 .subject-track { height: 12px; border-radius: 6px; background: var(--md-sys-color-surface-container-high); }
 .subject-track.tone-0 i { background: var(--yu-n85); } .subject-track.tone-0 b { background: var(--yu-charcoal); }
@@ -327,7 +327,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .timeline-empty svg { color: var(--yu-periwinkle); }
 .timeline-empty button, .upcoming-empty button { border-radius: 9999px; background: var(--md-sys-color-secondary-container); color: var(--yu-charcoal); }
 .focus-summary > header button, .upcoming-card > header button { padding: 8px 12px; border-radius: 9999px; color: var(--yu-charcoal); font-size: 13px; font-weight: 700; }
-.focus-summary > header button:hover, .upcoming-card > header button:hover { background: rgba(43, 42, 42, .08); }
+.focus-summary > header button:hover, .upcoming-card > header button:hover { background: rgba(var(--yu-ink-rgb), .08); }
 
 /* Donut (Bauhaus) */
 .progress-ring, .progress-ring.large { background: radial-gradient(closest-side, var(--md-sys-color-surface-container-lowest) 58%, transparent 59%), conic-gradient(var(--yu-tangerine) 0 var(--pct, 0%), var(--md-sys-color-surface-container-high) 0) !important; box-shadow: none !important; }
@@ -361,9 +361,9 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .quote-card::after { z-index: -1; top: 0; right: 90px; bottom: auto; width: 70px; height: 70px; border: 0; border-radius: 0 0 70px 0; background: var(--yu-marigold); box-shadow: none; }
 .quote-card svg { color: var(--yu-tangerine); }
 .quote-card p { font: 700 22px/1.35 var(--font-display); letter-spacing: -.02em; max-width: 260px; }
-.quote-card span { font-family: var(--font-mono); color: rgba(244, 243, 238, .7); }
-.quote-card > button { border-radius: 50%; color: rgba(244, 243, 238, .7); }
-.quote-card > button:hover { background: rgba(244, 243, 238, .1); color: var(--yu-alabaster); }
+.quote-card span { font-family: var(--font-mono); color: rgba(var(--yu-canvas-rgb), .7); }
+.quote-card > button { border-radius: 50%; color: rgba(var(--yu-canvas-rgb), .7); }
+.quote-card > button:hover { background: rgba(var(--yu-canvas-rgb), .1); color: var(--yu-alabaster); }
 
 @media (max-width: 620px) {
   .date-num { font-size: 92px; }
@@ -400,7 +400,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .t-dots i { width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--yu-charcoal); }
 .t-dots i.on { background: var(--yu-tangerine); }
 .t-week { grid-column: span 2; aspect-ratio: auto !important; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0 18px; background: var(--yu-charcoal) !important; }
-.t-week i { display: grid; width: 100%; aspect-ratio: 1; place-items: center; border-radius: 50%; background: #5c5a58; color: var(--yu-alabaster); font: 700 clamp(11px, 1.3vw, 15px) var(--font-mono); font-style: normal; }
+.t-week i { display: grid; width: 100%; aspect-ratio: 1; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--yu-alabaster) 25%, var(--yu-charcoal)); color: var(--yu-alabaster); font: 700 clamp(11px, 1.3vw, 15px) var(--font-mono); font-style: normal; }
 .t-week i.on { background: var(--yu-tangerine); color: var(--md-sys-color-on-primary); }
 .t-ring { background: var(--yu-marigold) !important; }
 .t-ring i { width: 66%; height: 66%; border: 14px solid var(--yu-charcoal); border-radius: 50%; }
@@ -476,7 +476,7 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 .subject-2, .subject-3 { background: var(--yu-charcoal); color: var(--yu-alabaster); }
 .add-class { border-radius: 9999px; border-color: var(--md-sys-color-outline); color: var(--yu-charcoal); font-size: 14px; height: 52px; }
 .add-class.add-type-class, .add-class.add-type-activity { color: var(--yu-charcoal); border-color: var(--md-sys-color-outline); }
-.add-class:hover, .add-class.add-type-class:hover, .add-class.add-type-activity:hover { background: rgba(43, 42, 42, .06); border-color: var(--yu-charcoal); }
+.add-class:hover, .add-class.add-type-class:hover, .add-class.add-type-activity:hover { background: rgba(var(--yu-ink-rgb), .06); border-color: var(--yu-charcoal); }
 .study-panel, .activity-card, .add-class-form, .activity-item { border-radius: 28px; background: var(--md-sys-color-surface-container-lowest); }
 .study-number strong { font: 800 76px/1 var(--font-display); letter-spacing: -.06em; }
 .study-number .type-icon { color: var(--yu-periwinkle); }
@@ -514,3 +514,30 @@ button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 
 /* Subject bars measure study time, so they all use the study colour */
 .subject-track.tone-0 i, .subject-track.tone-1 i, .subject-track.tone-2 i { background: var(--md-sys-color-tertiary-container); }
 .subject-track.tone-0 b, .subject-track.tone-1 b, .subject-track.tone-2 b { background: var(--yu-periwinkle); }
+
+/* ---------- Dark mode ----------
+   Charcoal and alabaster swap roles in dark mode (tokens.css), so structure turns light on a
+   near-black canvas. Text sitting on bright brand fills (marigold, tangerine) keeps charcoal. */
+.event-activity, .mobile-agenda-item.event-activity, .button.submit-activity, .button.submit-activity:hover,
+.segmented.type-segmented button.active.type-activity, .add-choice.type-activity .add-choice-icon .type-icon,
+.preference span, .t-num b, .t-arrow svg, .avatar-stack span:nth-child(-n+2), .focus-card { color: var(--yu-on-bright); }
+.preference .moon-icon { color: #fff; }
+.focus-card > span, .focus-card i { background: var(--yu-on-bright); }
+.focus-card p { color: rgba(43, 42, 42, .8); }
+.focus-card > div { background: rgba(43, 42, 42, .18); }
+.t-ring i { border-color: var(--yu-on-bright); }
+.theme-toggle svg { transition: transform .3s ease; }
+.theme-toggle:hover svg { transform: rotate(-18deg); }
+:root[data-theme="dark"] .mockup-page { background: radial-gradient(circle at 50% 38%, #2a2826 0, #1b1a19 55%, #121110 100%); }
+:root[data-theme="dark"] .mockup-caption { color: #a29e97; }
+:root[data-theme="dark"] .mockup-caption strong { color: #ece7e3; }
+:root[data-theme="dark"] .mockup-device { color: #8a867f; }
+:root[data-theme="dark"] .flag { box-shadow: 0 0 0 1px rgba(255, 255, 255, .15); }
+:root[data-theme="dark"] .import-art { background: #f4f3ee; }
+:root[data-theme="dark"] .import-art i { background: #e2e0da; }
+:root[data-theme="dark"] .bauhaus-art .tile { background: var(--md-sys-color-surface-container-high); }
+/* Cards use the "lowest" surface (white) in light mode; in dark mode a raised card must be a
+   step lighter than the canvas, so that role points at the M3 container tone instead. */
+:root[data-theme="dark"] { --md-sys-color-surface-container-lowest: var(--md-sys-color-surface-container); }
+/* Periwinkle as text needs a lighter tone to stay readable on the dark canvas */
+:root[data-theme="dark"] .timeline-item.open-time strong, :root[data-theme="dark"] .block-item em, :root[data-theme="dark"] .palette-item em { color: var(--md-sys-color-on-tertiary-container); }

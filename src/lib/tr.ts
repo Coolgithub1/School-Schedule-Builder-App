@@ -413,4 +413,9 @@ export const TR: Record<string, string> = {
   "Use at least {n} characters for your password.": "Şifren en az {n} karakter olmalı.",
   "Prototype tip: on a new device, any email and password signs you in with a sample week.": "Prototip ipucu: yeni bir cihazda herhangi bir e-posta ve şifre seni örnek bir haftayla giriş yaptırır.",
   "{n} hrs planned": "{n} saat planlandı",
+  // Appearance
+  "Switch to dark mode": "Karanlık moda geç",
+  "Switch to light mode": "Aydınlık moda geç",
+  "Dark mode": "Karanlık mod",
+  "Easier on the eyes at night": "Gece gözlerini daha az yorar",
 }

@@ -5,6 +5,9 @@ import { PhoneMockup } from './PhoneMockup'
 import './index.css'
 import './theme/bauhaus.css'
 import './m3'
+import { initTheme } from './lib/theme'
+
+initTheme()
 
 // Desktop visitors see the app inside a Samsung Galaxy S25 mockup (the app itself runs in an
 // iframe at ?embed=1, so its mobile layout kicks in naturally). Visitors who are

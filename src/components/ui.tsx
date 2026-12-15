@@ -1,5 +1,7 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
-import { Check, X } from "lucide-react"
+import { Check, Moon, Sun, X } from "lucide-react"
+import { t } from "../lib/i18n"
+import { setTheme, useTheme } from "../lib/theme"
 import { useStore } from "../lib/store"
 
 /** The YuStudy mark: calendar + clock (tangerine), milestones (marigold), recommendations (periwinkle). */
@@ -55,6 +57,24 @@ export function ProgressRing({ value, large = false }: { value: number; large?: 
         <span>%</span>
       </b>
     </div>
+  )
+}
+
+/** Dark-mode toggle (M3 standard icon button). Shows the mode you would switch to. */
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const theme = useTheme()
+  const dark = theme === "dark"
+  return (
+    <button
+      type="button"
+      className={`icon-button theme-toggle ${className}`}
+      onClick={() => setTheme(dark ? "light" : "dark")}
+      aria-label={dark ? t("Switch to light mode") : t("Switch to dark mode")}
+      title={dark ? t("Switch to light mode") : t("Switch to dark mode")}
+      aria-pressed={dark}
+    >
+      {dark ? <Sun size={19} /> : <Moon size={19} />}
+    </button>
   )
 }
 
